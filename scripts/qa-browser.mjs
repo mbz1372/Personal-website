@@ -44,7 +44,7 @@ for(const size of viewports) {
         return {tag:el.tagName.toLowerCase(),className:typeof el.className==='string'?el.className.slice(0,90):'',text:(el.textContent||'').trim().slice(0,35),left:Math.round(rect.left),right:Math.round(rect.right),width:Math.round(rect.width)};
       }).filter(el=>el.right>innerWidth+2 && el.width>0).sort((a,b)=>b.right-a.right).slice(0,12);
       const navCta=document.querySelector('.nav-cta')?.getBoundingClientRect();
-      const trustLine=document.querySelector('.trust-topics')?.getBoundingClientRect();
+      const trustLine=document.querySelector('.demo')?.getBoundingClientRect();
       return {
         overflowElements,
         navCta:navCta?{width:Math.round(navCta.width),height:Math.round(navCta.height)}:null,
@@ -128,7 +128,7 @@ try{
   const response=await page.goto(publicBase,{waitUntil:'domcontentloaded',timeout:22000});
   const title=await page.title();
   const text=await page.locator('body').innerText();
-  const hasNew=text.includes('From ideas to working systems')||text.includes('Built around product')||text.includes('The journey behind the work');
+  const hasNew=text.includes('Product & supply chain manager')||text.includes('From ideas to working systems')||text.includes('Built around product')||text.includes('The journey behind the work');
   const hasOld=text.includes('Certifications & Achievements')||text.includes('TechSolutions Co.');
   const res=await safe(()=>page.goto(publicBase+'/resume.html',{waitUntil:'domcontentloaded',timeout:18000}));
   report.production={status:response.status(),title,hasNew,hasOld,resumeStatus:res?.status()};
