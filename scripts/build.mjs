@@ -1,8 +1,10 @@
+import {createHash} from 'node:crypto'
 import {profile} from './profile-layout.mjs'
 import {channels} from './profile.mjs'
 import {readFileSync, writeFileSync} from 'node:fs'
 const read = f => readFileSync(f,'utf8').trim()
 const t = (en,fa) => `<span data-en="${en}" data-fa="${fa}">${en}</span>`
+const asset = path => path + '?v=' + createHash('sha256').update(readFileSync(path,'utf8').replaceAll('\r','')).digest('hex').slice(0,10)
 const name = 'Mohammad Bagher Zolfaghari'
 const url = 'https://mbzolfaghari.ir/'
 const mail = 'mbz1372@gmail.com'
@@ -137,9 +139,9 @@ ${id==='videos'?'<meta name="robots" content="noindex,follow">':''}
 <meta name="twitter:card" content="summary_large_image">
 ${root?'<script type="application/ld+json">'+JSON.stringify(person)+'</script>':''}
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="${cv?'resume-2026':'portfolio-2026'}.css">
-<script defer src="portfolio-2026.js"></script>
-${root?'<script defer src="assets/land.js"></script><script defer src="assets/motion.js"></script>':''}
+<link rel="stylesheet" href="${asset(cv?'resume-2026.css':'portfolio-2026.css')}">
+<script defer src="${asset('portfolio-2026.js')}"></script>
+${root?`<script defer src="${asset('assets/land.js')}"></script><script defer src="${asset('assets/motion.js')}"></script>`:''}
 </head>
 <body data-title="${fa}" data-page="${id}">
 ${cv?body:header+'\n'+body+'\n'+footer}
