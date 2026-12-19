@@ -20,7 +20,7 @@
   }
   let preference;
   try { preference = localStorage.getItem('mbz-theme'); } catch {}
-  setTheme(preference ? preference === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  setTheme(preference ? preference === 'dark' : true);
   theme?.addEventListener('click', () => {
     setTheme(!root.classList.contains('dark'));
     try { localStorage.setItem('mbz-theme', root.classList.contains('dark') ? 'dark' : 'light'); } catch {}

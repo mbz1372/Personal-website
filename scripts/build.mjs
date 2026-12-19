@@ -40,19 +40,46 @@ const jobs = [
  ['Breeze','Co-founder','هم‌بنیان‌گذار','I helped start a creative business delivering print, advertising and social media projects.','در راه‌اندازی کسب‌وکاری برای اجرای پروژه‌های چاپ، تبلیغات و شبکه‌های اجتماعی مشارکت داشتم.']
 ]
 const home = `<main id="main">
-<section class="wrap hero">
+<section class="stage"><div class="wrap hero">
 <div class="intro">
-<div class="kicker"><i></i>${t('Open to global opportunities','آمادهٔ همکاری بین‌المللی')}</div>
+<div class="kicker"><i></i>${t('Available worldwide','آمادهٔ همکاری بین‌المللی')}</div>
 <h1>${t('Mohammad','محمدباقر')} ${t('Bagher','')} <br>${t('Zolfaghari','ذوالفقاری')}<em>.</em></h1>
 <h2>${t('Product &amp; supply chain manager','مدیر محصول و زنجیرهٔ تأمین')}</h2>
-<p class="hero-description">${t('I build tools that help hotel teams spot missing inventory and decide which partners to call first. At IranHotelOnline, that work spans around 3,200 listings.','در ایران‌هتل‌آنلاین برای تیم تأمین ابزارهایی می‌سازم تا از میان حدود ۳٬۲۰۰ اقامتگاه، کمبود ظرفیت را پیدا کند و بداند اول با کدام هتل تماس بگیرد.')}</p>
+<p class="hero-description">${t('I build tools for the teams behind your hotel booking. At IranHotelOnline, I manage supply operations across some 3,200 listings.','در ایران‌هتل‌آنلاین برای تیم تأمین ابزارهایی می‌سازم تا از میان حدود ۳٬۲۰۰ اقامتگاه، کمبود ظرفیت را پیدا کند و بداند اول با کدام هتل تماس بگیرد.')}</p>
 <div class="actions"><a class="btn" href="#work">${t('Selected work','پروژه‌های منتخب')} ↓</a><a class="under" href="resume.html">${t('View résumé','مشاهدهٔ رزومه')} ↗</a></div>
 </div>
-<figure><div class="portrait-frame"><img src="assets/portrait.webp" alt="${name}" width="960" height="1080" fetchpriority="high"></div>
-<figcaption dir="ltr"><span>36°18′ N &nbsp; 59°36′ E</span><span>MASHHAD, IR</span></figcaption></figure>
-</section>
+<figure><div class="portrait-frame"><img src="assets/studio.webp" alt="${name}" width="1182" height="1330" fetchpriority="high"></div>
+</figure>
+</div>
+<div class="wrap rail">
+<a href="#network"><span aria-hidden="true">◎</span> ${t('Explore connections','شبکهٔ ارتباطات')} ↓</a>
+<span dir="ltr">MASHHAD, IR &nbsp; / &nbsp; <time id="clock"></time></span>
+</div></section>
+<section class="wrap network" id="network">
+<div class="orbit"><canvas id="earth" aria-hidden="true"></canvas></div>
+<div class="zone">
+<div class="kicker">00 / ${t('Time zones','مناطق زمانی')}</div>
+<h2>${t('Across borders','فراتر از مرزها')}<em>.</em></h2>
+<p>${t('Based in Mashhad, Iran. Pick a city to compare local times for a call.','ساکن مشهد هستم. برای هماهنگی تماس، یک شهر را انتخاب کنید و ساعت محلی را مقایسه کنید.')}</p>
+<div id="cities">
+${[['London','لندن'],['Dubai','دبی'],['Singapore','سنگاپور'],['Toronto','تورنتو']].map(([a,b],i)=>`<button aria-pressed="${i===0}">${t(a,b)}</button>`).join('')}
+</div>
+<div class="times" aria-live="polite"><div>${t('Mashhad','مشهد')}<strong id="local"></strong></div><div><span id="place"></span><strong id="remote"></strong></div></div>
+<a class="under" href="mailto:${mail}">${t('Arrange a call','هماهنگی تماس')} ↗</a>
+</div></section>
 <section class="wrap block" id="work"><div class="kicker">01 / ${t('Portfolio','نمونه‌کارها')}</div>
 <h2>${t('Selected work','پروژه‌های منتخب')}<em>.</em></h2>
+<div class="sim">
+<div class="kicker">${t('Interactive example · fictional data','مثال تعاملی با داده‌های فرضی')}</div>
+<h3>${t('Who should the team call first?','تیم اول با کدام هتل تماس بگیرد؟')}</h3>
+<div id="queue">
+${[['Cedar','سرو',0,84],['Maple','افرا',8,25],['Pine','کاج',2,62]].map(([a,b,n,d],i)=>`<button aria-pressed="${i===0}"><b>${t(a,b)}</b><span>${n} ${t('rooms left','اتاق باقی‌مانده')}</span><span>${d} ${t('searches','جست‌وجو')}</span><i style="--d:${d}%"></i></button>`).join('')}
+</div>
+<div id="decision" aria-live="polite">
+<p>${t('Call Cedar first. Demand is highest and no rooms are listed. Confirm a sellout or check the inventory feed.','اول با سرو تماس بگیرید. بیشترین تقاضا را دارد و هیچ اتاقی در دسترس نیست. تکمیل ظرفیت یا اختلال در ارسال موجودی را بررسی کنید.')}</p>
+<p hidden>${t('Maple still has eight rooms. Check rates and cancellation terms before asking for more inventory.','افرا هنوز هشت اتاق دارد. پیش از درخواست ظرفیت بیشتر، نرخ و شرایط لغو را بررسی کنید.')}</p>
+<p hidden>${t('Pine is running low. After Cedar, check whether the hotel can release more rooms.','ظرفیت کاج رو به اتمام است. بعد از سرو، امکان دریافت اتاق بیشتر از کاج را بررسی کنید.')}</p>
+</div></div>
 <div class="grid">${projects.map(([slug,tag,a,b,c,d],i)=>`<a class="study-link" href="${slug}.html">
 <div class="art a${i}"><img width="600" height="340" loading="lazy" src="assets/${slug}.svg" alt=""></div>
 <div class="kicker" dir="ltr">${tag}</div><h3>${t(a,b)} ↗</h3><p>${t(c,d)}</p></a>`).join('\n')}</div>
@@ -63,7 +90,7 @@ const home = `<main id="main">
 <p>${t('I studied mechanical engineering at Ferdowsi University of Mashhad (2010–2014). My first experience with automation was using image processing on production lines. Today I apply that systems thinking to travel technology.','بین سال‌های ۲۰۱۰ تا ۲۰۱۴ در دانشگاه فردوسی مشهد مهندسی مکانیک خواندم. از پردازش تصویر در خطوط تولید به اتوماسیون علاقه‌مند شدم و امروز همین نگاه سیستمی را در فناوری سفر به کار می‌گیرم.')}</p></div>
 <div>${jobs.map(([co,a,b,c,d])=>`<article><b dir="ltr">${co}</b><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('\n')}</div></section>
 <section class="wrap block split"><div class="kicker">03 / ${t('Field notes','یادداشت‌ها')}</div><a href="articles.html"><h3>${t('Before you call a hotel about missing rooms','قبل از تماس با هتل برای پیگیری ظرفیت')} ↗</h3></a></section></main>`
-const person = {'@context':'https://schema.org','@type':'Person',name,url,image:url+'assets/portrait.webp',sameAs:social,jobTitle:'Supply Chain Manager',worksFor:{'@type':'Organization',name:'IranHotelOnline'}}
+const person = {'@context':'https://schema.org','@type':'Person',name,url,image:url+'assets/studio.webp',sameAs:social,jobTitle:'Supply Chain Manager',worksFor:{'@type':'Organization',name:'IranHotelOnline'}}
 const pages = [['index',name+' — Product & Operations','محمدباقر ذوالفقاری | محصول و عملیات','Product management and hotel supply operations at IranHotelOnline. Explore my projects in travel technology, CRM and automation.'],
  ...projects.map(([slug,,a,b,c])=>[slug,a,b,c]),
  ['articles','Before you call a hotel','قبل از تماس با هتل','A practical guide to checking hotel availability.'],
@@ -78,6 +105,7 @@ for(const [id,en,fa,desc] of pages){
  writeFileSync(id+'.html',`<!doctype html>
 <html lang="en" dir="ltr" id="top">
 <head>
+<meta name="theme-color" content="#080c10">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
@@ -97,6 +125,7 @@ ${root?'<script type="application/ld+json">'+JSON.stringify(person)+'</script>':
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="${cv?'resume-2026':'portfolio-2026'}.css">
 <script defer src="portfolio-2026.js"></script>
+${root?'<script defer src="assets/land.js"></script><script defer src="assets/motion.js"></script>':''}
 </head>
 <body data-title="${fa}" data-page="${id}">
 ${cv?body:header+'\n'+body+'\n'+footer}
