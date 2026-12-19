@@ -94,7 +94,7 @@ for(const size of viewports) {
     await ctx.close();
   }
 }
-for(const which of ['resume.html','articles.html','videos.html','robots.txt','sitemap.xml']) {
+for(const which of ['hotel-priorities.html','capacity-monitor.html','linkgenius.html','crop-monitoring.html','resume.html','articles.html','videos.html','robots.txt','sitemap.xml']) {
   const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const page=await ctx.newPage();
   const response=await safe(()=>page.goto(base+'/'+which,{waitUntil:'domcontentloaded',timeout:20000}));
@@ -102,6 +102,12 @@ for(const which of ['resume.html','articles.html','videos.html','robots.txt','si
   const status=response?.status()||null;
   report.checks.push({name:'local route '+which,ok:response?.ok()===true,status,title});
   if(!response?.ok())report.problems.push({name:'local route '+which,status});
+  if(which==='capacity-monitor.html'){
+    for(const [key, count] of [['Home',1],['End',4]]){
+      await page.press('#rooms', key);
+      critical('Capacity threshold '+key, await page.locator('.hotel.flag').count()===count,{count});
+    }
+  }
   if(which==='resume.html'){
     const en=await page.locator('h1').textContent();
     await page.pdf({path:out+'/resume-en.pdf',format:'A4',printBackground:true,preferCSSPageSize:true});

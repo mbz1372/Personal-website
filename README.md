@@ -1,28 +1,12 @@
-# Personal Website — Next.js (App Router) + Tailwind + i18n (fa/en)
+# MBZ portfolio
 
-- App Router with `[locale]` segment
-- RTL/LTR per-locale layout with correct `lang` and `dir`
-- Minimal pages: Home, About, Articles, Books, Videos
-- Tailwind styling, simple components (Navbar, LangSwitcher)
-- Middleware redirects `/` → `/fa`
-- `sitemap.ts` and `robots.txt` routes for SEO
+Bilingual static site for mbzolfaghari.ir. Serve the repository root with
+`python -m http.server 4173 --bind 127.0.0.1` and visit http://127.0.0.1:4173/.
+There is no application build step.
 
-## Quick start
+The homepage links to four project studies, a practical article and a printable resume.
+Capacity monitoring uses fictional data only. Keep both data-en and data-fa translations
+in sync and update sitemap.xml for new public pages. The videos placeholder is noindex.
 
-```bash
-pnpm i # or npm i / yarn
-pnpm dev
-```
-
-Open http://localhost:3000 (redirects to /fa). Switch language with the button (EN/FA).
-
-## Deploy on Vercel
-- Import the repo in Vercel
-- Framework preset: **Next.js**
-- No special settings needed
-- Set your custom domain `mbzolfaghari.ir` to the project
-
-## To customize
-- Edit content in `/app/[locale]/**`
-- Update Open Graph image at `/public/og.jpg`
-- Add real articles: create content pipeline or use CMS later
+See .github/workflows/portfolio-qa.yml for browser dependencies and run
+`node scripts/qa-browser.mjs` with the server running. The check also contacts production.

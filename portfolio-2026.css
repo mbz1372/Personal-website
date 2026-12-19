@@ -64,3 +64,34 @@ html[lang=fa] .capability h3 {font-family:'Vazirmatn',sans-serif}
 
 /* Editorial section numerals: decorative but still legible at WCAG large-text contrast. */
 .section-index{color:#778d99}
+
+/* Portfolio paths and case studies */
+.band{background:#102e40;color:white}
+.band .container{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px}
+.band a,.study-link{display:inline-block;font-size:15px;font-weight:700;padding-block:9px;color:inherit}
+.band a:hover,.study-link:hover{text-decoration:underline;text-underline-offset:5px}
+.study-link{margin-top:14px;color:#075e54}
+.study.container{max-width:780px;padding-block:clamp(36px,6vw,86px);overflow:visible}
+.study h1{font-size:clamp(32px,5vw,62px);line-height:1.2;margin:18px 0 24px;text-wrap:balance}
+.study h2{margin:40px 0 12px;font-size:clamp(23px,3vw,32px);line-height:1.45}
+.study p{font-size:clamp(16px,2vw,19px);color:#39536a;line-height:1.88;margin:0 0 24px}
+.brief,.lab{padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:22px;margin:36px 0;background:white;box-shadow:var(--shadow)}
+.brief{border-inline-start:5px solid #08786d}
+.brief strong{display:block;color:#07695e;margin-bottom:6px}
+.brief p:last-child{margin:0}
+.study .lab h2{margin-top:8px}
+.lab{background:linear-gradient(140deg,#e1f6ef,#fff 67%)}
+.lab .kicker,.study .kicker{color:#07695e}
+#rooms{width:100%;margin:12px 0;height:30px;accent-color:#08685b;cursor:pointer}
+#calls,#limit{font-weight:800;color:#075b50}
+#limit{display:inline-block;padding-inline:8px}
+#calls{padding-bottom:14px}
+.hotel{display:grid;grid-template-columns:1fr 2fr 24px 66px;align-items:center;gap:10px;border-top:1px solid #c9dedc;padding:14px 0;font-size:15px}
+.hotel meter{width:100%;min-width:0;height:20px}
+.action{text-align:center}
+.flag .action{background:#143749;color:#fff;border-radius:20px;padding:4px}
+@media(max-width:680px){
+  .band .container{display:grid;gap:4px}
+  .hotel{gap:6px;font-size:14px}
+  .study .hero-actions{flex-wrap:wrap}
+}

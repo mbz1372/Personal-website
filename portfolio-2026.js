@@ -49,14 +49,32 @@
       articles: current === 'fa' ? 'یادداشت‌ها — محمدباقر ذوالفقاری' : 'Writing & Insights — MBZ',
       videos: current === 'fa' ? 'ویدیوها — محمدباقر ذوالفقاری' : 'Videos & Explainers — MBZ'
     };
-    document.title = titles[page] || pageCopy[current].title;
-    if (metaDescription && !document.querySelector('.sheet')) metaDescription.content = pageCopy[current].description;
+    document.title = page === 'study' ? document.querySelector('h1').textContent + ' | MBZ' : titles[page] || pageCopy[current].title;
+    if (metaDescription && page === 'home') metaDescription.content = pageCopy[current].description;
     if (langLabel) langLabel.textContent = current === 'fa' ? 'EN' : 'فا';
     if (langButton) langButton.setAttribute('aria-label', current === 'fa' ? 'Switch to English' : 'تغییر زبان به فارسی');
+    if (rooms) updateCapacity();
     setSavedLanguage(current);
     closeMenu();
   };
 
+
+  const rooms = document.querySelector('#rooms');
+  function updateCapacity() {
+    const fa = root.lang === 'fa';
+    const number = value => Number(value).toLocaleString(root.lang);
+    document.querySelector('#limit').value = number(rooms.value);
+    let count = 0;
+    for (const row of document.querySelectorAll('[data-rooms]')) {
+      const flag = Number(row.dataset.rooms) <= rooms.valueAsNumber;
+      if (flag) count++;
+      row.classList.toggle('flag', flag);
+      row.querySelector('b').textContent = number(row.dataset.rooms);
+      row.querySelector('.action').textContent = flag ? (fa ? 'تماس' : 'Call') : (fa ? 'پایش' : 'Monitor');
+    }
+    document.querySelector('#calls').textContent = fa ? 'تعداد تماس‌ها برای امروز ' + number(count) : 'Calls today · ' + count;
+  }
+  rooms?.addEventListener('input', updateCapacity);
   applyLanguage(getSavedLanguage());
   langButton?.addEventListener('click', () => applyLanguage(root.lang === 'fa' ? 'en' : 'fa'));
   menuButton?.addEventListener('click', () => {

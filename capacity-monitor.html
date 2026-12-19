@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Hotel Capacity Monitoring | MBZ</title>
+<meta name="description" content="Zero rooms online can mean a sold-out hotel or a gap in the supply feed. I built filters for city, date and priority so a specialist can narrow the list, check the provider and call the right contact from the same screen.">
+<link rel="canonical" href="https://mbzolfaghari.ir/capacity-monitor.html">
+<link rel="stylesheet" href="/portfolio-2026.css">
+<link rel="icon" href="/favicon.svg">
+<script defer src="/portfolio-2026.js"></script>
+</head>
+<body data-page="study">
+<header><div class="container header-inner">
+<a href="/#work" class="brand">MBZ / <span data-en="Work" data-fa="پروژه‌ها">Work</span></a>
+<button class="lang" id="language-toggle"><span id="language-label">فا</span></button>
+</div></header>
+<main class="container study">
+<div class="kicker">MBZ / 02</div>
+<h1><span data-en="Live Hotel Capacity Monitoring" data-fa="پایش زنده ظرفیت هتل">Live Hotel Capacity Monitoring</span></h1>
+<p data-en="Built browser-based hotel capacity monitoring with city and priority filters, date selection, online-capacity thresholds, and quick specialist follow-ups." data-fa="توسعه ابزار مرورگری پایش ظرفیت هتل‌ها با فیلتر شهر و اولویت، انتخاب تاریخ، حداقل ظرفیت آنلاین و پیگیری سریع توسط کارشناسان.">Built browser-based hotel capacity monitoring with city and priority filters, date selection, online-capacity thresholds, and quick specialist follow-ups.</p>
+<div class="brief"><strong data-en="The challenge" data-fa="چالش">The challenge</strong><p data-en="Availability gaps are easy to miss when inventory is spread across cities, providers, and specialists." data-fa="وقتی ظرفیت میان شهرها، تأمین‌کنندگان و کارشناسان پخش شده باشد، کمبود موجودی به‌راحتی از دید پنهان می‌ماند.">Availability gaps are easy to miss when inventory is spread across cities, providers, and specialists.</p><strong data-en="My approach" data-fa="رویکرد من">My approach</strong><p data-en="Unify city and hotel-priority filters, provider status, Persian date selection, minimum available inventory and quick-call actions in one workflow." data-fa="تجمیع فیلتر شهر و اولویت هتل، وضعیت تأمین‌کننده، انتخاب تاریخ شمسی، حداقل موجودی آنلاین و تماس سریع در یک محیط عملیاتی.">Unify city and hotel-priority filters, provider status, Persian date selection, minimum available inventory and quick-call actions in one workflow.</p></div>
+<h2><span data-en="What does zero availability mean?" data-fa="ظرفیت صفر چه معنایی دارد؟">What does zero availability mean?</span></h2>
+<p><span data-en="Zero rooms online can mean a sold-out hotel or a gap in the supply feed. I built filters for city, date and priority so a specialist can narrow the list, check the provider and call the right contact from the same screen." data-fa="صفر بودن ظرفیت آنلاین می‌تواند به معنی تکمیل ظرفیت هتل یا اختلال در ارسال موجودی باشد. فیلترهای شهر، تاریخ و اولویت را ساختم تا کارشناس فهرست را محدود کند، وضعیت تأمین‌کننده را ببیند و از همان صفحه تماس بگیرد.">Zero rooms online can mean a sold-out hotel or a gap in the supply feed. I built filters for city, date and priority so a specialist can narrow the list, check the provider and call the right contact from the same screen.</span></p>
+<section class="lab" id="lab">
+<div class="kicker">OPERATIONS LAB / 01</div>
+<h2><span data-en="Try a capacity check" data-fa="پایش ظرفیت را امتحان کنید">Try a capacity check</span></h2>
+<p><span data-en="These fictional hotels are sorted by demand. Move the threshold to see which partners need a call today." data-fa="این هتل‌های فرضی به ترتیب تقاضا چیده شده‌اند. آستانه را تغییر دهید تا ببینید امروز کدام هتل‌ها نیاز به تماس دارند.">These fictional hotels are sorted by demand. Move the threshold to see which partners need a call today.</span></p>
+<label for="rooms"><span data-en="Flag hotels with this many rooms or fewer" data-fa="حداکثر اتاق باقی‌مانده برای هشدار">Flag hotels with this many rooms or fewer</span> <output id="limit" for="rooms">2</output></label>
+<input id="rooms" type="range" min="0" max="8" value="2">
+<div role="status" id="calls"></div>
+<div class="hotel" data-rooms="0"><span data-en="Cedar" data-fa="سرو">Cedar</span><meter min="0" max="8" value="0" aria-label="Cedar"></meter><b>0</b><span class="action"></span></div><div class="hotel" data-rooms="3"><span data-en="Willow" data-fa="بید">Willow</span><meter min="0" max="8" value="3" aria-label="Willow"></meter><b>3</b><span class="action"></span></div><div class="hotel" data-rooms="1"><span data-en="Maple" data-fa="افرا">Maple</span><meter min="0" max="8" value="1" aria-label="Maple"></meter><b>1</b><span class="action"></span></div><div class="hotel" data-rooms="7"><span data-en="Pine" data-fa="کاج">Pine</span><meter min="0" max="8" value="7" aria-label="Pine"></meter><b>7</b><span class="action"></span></div>
+</section>
+<h2><span data-en="How I would measure success" data-fa="پیشنهاد من برای سنجش نتیجه">How I would measure success</span></h2>
+<p><span data-en="Compare the median time from a low-capacity alert to a confirmed explanation. Separate sold-out dates from inventory that the team can restore." data-fa="میانهٔ زمان بین هشدار کمبود ظرفیت و مشخص شدن علت را مقایسه کنیم. تاریخ‌های واقعاً پر را از مواردی که تیم می‌تواند موجودی را برگرداند جدا کنیم.">Compare the median time from a low-capacity alert to a confirmed explanation. Separate sold-out dates from inventory that the team can restore.</span></p>
+<div class="hero-actions"><a class="btn btn-primary" href="/linkgenius.html"><span data-en="Next project" data-fa="پروژهٔ بعدی">Next project</span></a>
+<a class="btn btn-outline" href="/#contact"><span data-en="Get in touch" data-fa="ارتباط با من">Get in touch</span></a></div>
+</main></body></html>

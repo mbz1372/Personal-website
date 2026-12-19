@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mbzolfaghari.ir/</loc><lastmod>2026-10-09</lastmod><priority>1.0</priority></url>
-  <url><loc>https://mbzolfaghari.ir/resume.html</loc><lastmod>2026-10-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mbzolfaghari.ir/</loc><priority>1.0</priority></url>
+  <url><loc>https://mbzolfaghari.ir/resume.html</loc><priority>0.7</priority></url>
+  <url><loc>https://mbzolfaghari.ir/hotel-priorities.html</loc></url>
+  <url><loc>https://mbzolfaghari.ir/capacity-monitor.html</loc></url>
+  <url><loc>https://mbzolfaghari.ir/linkgenius.html</loc></url>
+  <url><loc>https://mbzolfaghari.ir/crop-monitoring.html</loc></url>
+  <url><loc>https://mbzolfaghari.ir/articles.html</loc></url>
 </urlset>
