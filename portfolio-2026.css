@@ -189,3 +189,25 @@ footer .brand,footer a,footer button{color:#f3f8fa}
  }
 }
 @media(prefers-reduced-motion:reduce){.brand img,.portrait-frame{transition:none}}
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.channels a{padding:22px;border:1px solid #394440;border-radius:15px;display:grid;gap:7px}
+.channels a:hover{border-color:#87f3ee;text-decoration:none}
+.channels small{color:#c4d2d1;justify-self:start}
+footer .actions a:not([href^="mailto"]){font-size:16px;letter-spacing:0}
+footer .actions .btn{background:#87f3ee;color:#071416}
+.career{list-style:none;padding-inline-start:18px;border-inline-start:2px solid var(--pop)}
+.career li,.cert{display:grid;gap:5px;padding-block:12px}
+.cert+.cert{border-top:1px solid var(--line)}
+.split small{color:var(--gray);justify-self:start}
+.archive{padding-top:60px}
+.archive h1{font-size:clamp(50px,8vw,108px);margin-top:24px}
+.archive section:first-of-type{margin-top:56px}
+.archive h2{font-size:clamp(30px,4vw,48px)}
+.archive article h3{text-align:start}
+html[dir=rtl] .archive article h3{text-align:right}
+.archive .under{display:inline-block;margin-top:12px}
+@media(max-width:820px){.channels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.channels{gap:8px}.channels a{padding:12px;font-size:14px}.channels small{font-size:12px}}
+@media(max-width:375px){.channels{grid-template-columns:1fr}}
+
+@media(min-width:721px){.mobile-contact{display:none}}

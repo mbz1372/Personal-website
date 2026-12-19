@@ -54,3 +54,4 @@
 @media screen{body{background:#f7f6ef}.tool-btn.primary{background:#20211d}.toolbar a{color:#20211d}}
 
 .toolbar-right{flex-wrap:wrap}.toolbar a img{display:block}@media(max-width:500px){.toolbar .tool-btn{padding:7px 10px;font-size:13px}.toolbar{gap:4px;padding-inline:8px}}
+.entry small{font-size:0.83em;display:block;margin:2px 0;color:#46575f}

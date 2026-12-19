@@ -1,10 +1,19 @@
+import {profile} from './profile-layout.mjs'
+import {channels} from './profile.mjs'
 import {readFileSync, writeFileSync} from 'node:fs'
 const read = f => readFileSync(f,'utf8').trim()
 const t = (en,fa) => `<span data-en="${en}" data-fa="${fa}">${en}</span>`
 const name = 'Mohammad Bagher Zolfaghari'
 const url = 'https://mbzolfaghari.ir/'
 const mail = 'mbz1372@gmail.com'
-const social = ['https://www.linkedin.com/in/mbzolfaghari/', 'https://github.com/mbz1372']
+const social = [0,1,3,4].map(i=>channels[i][2])
+const {contact,career,training,archive}=profile(t)
+writeFileSync('assets/MBZ.vcf',[
+ 'BEGIN:VCARD','VERSION:3.0','N:Zolfaghari;Mohammad Bagher;;;','FN:'+name,
+ 'ORG:IranHotelOnline','TITLE:Supply Chain Operations Manager','EMAIL;TYPE=INTERNET:'+mail,
+ 'TEL;TYPE=CELL:'+channels[5][2].slice(4),'URL:'+url,...channels.slice(0,5).map(c=>'URL:'+c[2]),
+ 'END:VCARD',''
+].join('\r\n'))
 const projects = [
  ['hotel-priorities','01 / SUPPLY','Which hotels need attention first?','کدام هتل‌ها در اولویت‌اند؟','Prioritizing daily work across a portfolio of about 3,200 listings.','اولویت‌بندی کار روزانه در سبدی با حدود ۳٬۲۰۰ اقامتگاه.'],
  ['capacity-monitor','02 / AUTOMATION','Finding rooms that disappear online','ردیابی ظرفیت‌های ناپدیدشده','A monitoring tool for hotel teams, with an interactive demo.','ابزار پایش ظرفیت برای تیم تأمین، همراه با دموی تعاملی.'],
@@ -15,10 +24,11 @@ const brand = `<a class="brand" href="index.html" aria-label="MBZ"><img src="fav
 const header = `<a class="skip" href="#main">${t('Skip to content','رفتن به محتوا')}</a>
 <header><div class="wrap bar">${brand}
 <nav id="site-nav">
-<a href="index.html#work">${t('Work','پروژه‌ها')}</a>
+<a href="projects.html">${t('Work','پروژه‌ها')}</a>
 <a href="index.html#about">${t('About','دربارهٔ من')}</a>
 <a href="articles.html">${t('Notes','نوشته‌ها')}</a>
 <a href="resume.html">${t('Résumé','رزومه')}</a>
+<a class="mobile-contact" href="#contact">${t("Contact","تماس")}</a>
 </nav>
 <div class="tools">
 <button id="theme" aria-label="Dark mode" aria-pressed="false">◐</button>
@@ -31,7 +41,8 @@ const footer = `<footer id="contact"><div class="wrap">
 <h2>${t('Let’s work together.','با هم کار کنیم.')}</h2>
 <p>${t('Open to international product and operations roles, especially in travel and marketplaces.','برای همکاری بین‌المللی در حوزهٔ محصول و عملیات، به‌ویژه در صنعت سفر و بازارگاه‌ها، آماده‌ام.')}</p>
 <div class="actions"><a dir="ltr" href="mailto:${mail}">${mail} ↗</a><button id="copy-email">${t('Copy email','کپی ایمیل')}</button><span id="status-message" role="status"></span></div>
-<div class="bottom">${brand}<a href="${social[0]}">LinkedIn ↗</a><a href="${social[1]}">GitHub ↗</a><a href="#top">${t('Back to top','بازگشت به بالا')} ↑</a></div>
+${contact}
+<div class="bottom">${brand}<a href="projects.html">${t("Projects","پروژه‌ها")}</a><a href="#top">${t('Back to top','بازگشت به بالا')} ↑</a></div>
 </div></footer>`
 const jobs = [
  ['IranHotelOnline','Supply Chain Manager','مدیر زنجیرهٔ تأمین','I manage hotel partnerships, pricing and online availability. My work started in account and product coordination.','از هماهنگی امور هتل‌ها و محصول شروع کردم و امروز مسئول مدیریت ارتباط با هتل‌ها، نرخ‌ها و ظرفیت آنلاین هستم.'],
@@ -84,14 +95,17 @@ ${[['Cedar','سرو',0,84],['Maple','افرا',8,25],['Pine','کاج',2,62]].map
 <div class="art a${i}"><img width="600" height="340" loading="lazy" src="assets/${slug}.svg" alt=""></div>
 <div class="kicker" dir="ltr">${tag}</div><h3>${t(a,b)} ↗</h3><p>${t(c,d)}</p></a>`).join('\n')}</div>
 <a class="demo" href="capacity-monitor.html#lab"><span class="kicker">LAB / 01</span>${t('Try the hotel capacity monitor','دموی پایش ظرفیت هتل را امتحان کنید')} ↗</a>
+<div class="actions"><a class="btn" href="projects.html">${t("Explore all projects","همهٔ پروژه‌ها")} ↗</a></div>
 </section>
 <section id="about" class="wrap block split"><div><div class="kicker">02 / ${t('About','دربارهٔ من')}</div>
 <h2>${t('My path','مسیر من')}<em>.</em></h2>
 <p>${t('I studied mechanical engineering at Ferdowsi University of Mashhad (2010–2014). My first experience with automation was using image processing on production lines. Today I apply that systems thinking to travel technology.','بین سال‌های ۲۰۱۰ تا ۲۰۱۴ در دانشگاه فردوسی مشهد مهندسی مکانیک خواندم. از پردازش تصویر در خطوط تولید به اتوماسیون علاقه‌مند شدم و امروز همین نگاه سیستمی را در فناوری سفر به کار می‌گیرم.')}</p></div>
-<div>${jobs.map(([co,a,b,c,d])=>`<article><b dir="ltr">${co}</b><h3>${t(a,b)}</h3><p>${t(c,d)}</p></article>`).join('\n')}</div></section>
-<section class="wrap block split"><div class="kicker">03 / ${t('Field notes','یادداشت‌ها')}</div><a href="articles.html"><h3>${t('Before you call a hotel about missing rooms','قبل از تماس با هتل برای پیگیری ظرفیت')} ↗</h3></a></section></main>`
-const person = {'@context':'https://schema.org','@type':'Person',name,url,image:url+'assets/studio.webp',sameAs:social,jobTitle:'Supply Chain Manager',worksFor:{'@type':'Organization',name:'IranHotelOnline'}}
+<div>${jobs.map(([co,a,b,c,d],i)=>`<article><b dir="ltr">${co}</b><h3>${t(a,b)}</h3><p>${t(c,d)}</p>${i===0?career:i===1?"<small>"+t("Dec 2020 – Dec 2023","دی ۱۳۹۹ تا دی ۱۴۰۲")+"</small>":""}</article>`).join('\n')}</div></section>
+${training}
+<section class="wrap block split"><div class="kicker">04 / ${t('Field notes','یادداشت‌ها')}</div><a href="articles.html"><h3>${t('Before you call a hotel about missing rooms','قبل از تماس با هتل برای پیگیری ظرفیت')} ↗</h3></a></section></main>`
+const person = {'@context':'https://schema.org','@type':'Person',name,url,image:url+'assets/studio.webp',sameAs:social,email:mail,telephone:channels[5][2].slice(4),alumniOf:{'@type':'CollegeOrUniversity',name:'Ferdowsi University of Mashhad'},jobTitle:'Supply Chain Manager',worksFor:{'@type':'Organization',name:'IranHotelOnline'}}
 const pages = [['index',name+' — Product & Operations','محمدباقر ذوالفقاری | محصول و عملیات','Product management and hotel supply operations at IranHotelOnline. Explore my projects in travel technology, CRM and automation.'],
+ ['projects','Project index','پروژه‌ها','Travel, hotel operations, CRM, e-commerce and research projects by Mohammad Bagher Zolfaghari.'],
  ...projects.map(([slug,,a,b,c])=>[slug,a,b,c]),
  ['articles','Before you call a hotel','قبل از تماس با هتل','A practical guide to checking hotel availability.'],
  ['resume','Résumé','رزومه',name+' — professional experience and education.'],
@@ -99,8 +113,8 @@ const pages = [['index',name+' — Product & Operations','محمدباقر ذو�
 for(const [id,en,fa,desc] of pages){
  const root=id==='index', cv=id==='resume', canonical=url+(root?'':id+'.html')
  const title=root?en:en+' | MBZ'
- let body=root?home:read('content/'+id+'.html')
- if(!root&&!cv)body=body.replace('<main','<main id="main"')
+ let body=root?home:id==='projects'?archive:read('content/'+id+'.html')
+ if(!root&&!cv&&id!=='projects')body=body.replace('<main','<main id="main"')
  if(projects.some(p=>p[0]===id))body=body.replace('</h1>',`</h1><img class="cover" width="600" height="340" src="assets/${id}.svg" alt="">`)
  writeFileSync(id+'.html',`<!doctype html>
 <html lang="en" dir="ltr" id="top">
