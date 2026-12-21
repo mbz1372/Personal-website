@@ -56,7 +56,7 @@ for(const size of viewports) {
         sections:[...document.querySelectorAll('main section[id]')].map(el=>el.id),
         firstH1:document.querySelector('h1')?.textContent.trim(),
         fontHeading:getComputedStyle(document.querySelector('h1')).fontFamily,
-        portraitOk:document.querySelector('.portrait-frame img')?.complete && document.querySelector('.portrait-frame img')?.naturalWidth>0,
+        systemsOk:document.querySelectorAll('.products .product').length===4,
         navVisible:getComputedStyle(document.querySelector('#site-nav')).visibility,
         interactiveSmall:interactive.filter(x=>x.width<24||x.height<24)
       };
@@ -84,7 +84,7 @@ for(const size of viewports) {
     critical(id+' http',response?.ok()===true,{status:response?.status()});
     critical(id+' language direction',metrics.lang===lang&&metrics.dir===(lang==='fa'?'rtl':'ltr'),{actual:metrics.lang+'/'+metrics.dir});
     critical(id+' horizontal overflow',!metrics.overflow,{scrollWidth:metrics.scrollWidth,viewport:metrics.viewport});
-    critical(id+' portrait',metrics.portraitOk===true,{portraitOk:metrics.portraitOk});
+    critical(id+' systems',metrics.systemsOk===true,{systemsOk:metrics.systemsOk});
     critical(id+' expected typography',metrics.bodyFont.includes(lang==='fa'?'Vazirmatn':'DM Sans'),{font:metrics.bodyFont});
     critical(id+' js runtime',errors.filter(x=>!x.includes('fonts.googleapis.com')).length===0,{errors});
     critical(id+' local assets',broken.length===0,{broken});
@@ -94,7 +94,7 @@ for(const size of viewports) {
     await ctx.close();
   }
 }
-for(const which of ['projects.html','hotel-priorities.html','capacity-monitor.html','linkgenius.html','crop-monitoring.html','resume.html','articles.html','videos.html','robots.txt','sitemap.xml']) {
+for(const which of ['scm.html','b2b-crm.html','smartone.html','projects.html','hotel-priorities.html','capacity-monitor.html','linkgenius.html','crop-monitoring.html','resume.html','articles.html','videos.html','robots.txt','sitemap.xml']) {
   const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const page=await ctx.newPage();
   const response=await safe(()=>page.goto(base+'/'+which,{waitUntil:'domcontentloaded',timeout:20000}));
@@ -143,6 +143,6 @@ try{
 await browser.close();
 await fs.writeFile(out+'/report.json',JSON.stringify(report,null,2),'utf8');
 console.log('=== QA REPORT BEGIN ===');
-console.log(JSON.stringify({timestamp:report.timestamp,production:report.production,problems:report.problems,scenarios:report.scenarios.map(x=>({id:x.id,http:x.httpStatus,lang:x.metrics.lang,dir:x.metrics.dir,overflow:x.metrics.overflow,overflowElements:x.metrics.overflowElements,navCta:x.metrics.navCta,trustLine:x.metrics.trustLine,bodyFont:x.metrics.bodyFont,portrait:x.metrics.portraitOk,accessibilityViolations:x.accessibilityViolations,menuOpen:x.menuOpen,menuClosed:x.menuClosed,errors:x.errors,broken:x.broken}))},null,2));
+console.log(JSON.stringify({timestamp:report.timestamp,production:report.production,problems:report.problems,scenarios:report.scenarios.map(x=>({id:x.id,http:x.httpStatus,lang:x.metrics.lang,dir:x.metrics.dir,overflow:x.metrics.overflow,overflowElements:x.metrics.overflowElements,navCta:x.metrics.navCta,trustLine:x.metrics.trustLine,bodyFont:x.metrics.bodyFont,systems:x.metrics.systemsOk,accessibilityViolations:x.accessibilityViolations,menuOpen:x.menuOpen,menuClosed:x.menuClosed,errors:x.errors,broken:x.broken}))},null,2));
 console.log('=== QA REPORT END ===');
 if(report.problems.length)process.exitCode=1;

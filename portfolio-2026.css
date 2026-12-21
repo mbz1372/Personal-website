@@ -211,3 +211,23 @@ html[dir=rtl] .archive article h3{text-align:right}
 @media(max-width:375px){.channels{grid-template-columns:1fr}}
 
 @media(min-width:721px){.mobile-contact{display:none}}
+.stage .hero{display:grid;grid-template-columns:1.35fr 1fr;gap:0;min-height:0;padding-block:clamp(48px,7vw,112px)}
+.stage .intro{width:100%;padding:0}
+.stage .orbit{width:110%;margin-inline-start:-5%}
+.hero h1{font-size:clamp(36px,5.65vw,79px)}
+.network{display:block;border-top:1px solid var(--line)}
+.zone{max-width:760px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:38px 0}
+.product{padding:clamp(22px,3vw,42px);border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,var(--panel),var(--bg))}
+.product b{display:inline-block;color:var(--pop);font:600 15px monospace;margin-bottom:28px}
+.product:hover,.product:focus-visible{border-color:var(--pop);text-decoration:none}
+.product:first-child{background:linear-gradient(130deg,#16777342,var(--panel))}
+.archive .products+section{border-top:0}
+@media(max-width:720px){
+.stage .hero,.products{grid-template-columns:1fr}
+.stage .hero{padding:38px 0 0}
+.stage .orbit{width:min(85%,330px);margin:8px auto}
+.hero h1{font-size:9.5vw}
+.hero .hero-description{max-width:none}
+.product b{margin-bottom:15px}
+}

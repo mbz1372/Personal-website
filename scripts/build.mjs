@@ -1,3 +1,4 @@
+import {systems,renderSystems} from './systems.mjs'
 import {createHash} from 'node:crypto'
 import {profile} from './profile-layout.mjs'
 import {channels} from './profile.mjs'
@@ -52,36 +53,25 @@ const jobs = [
  ['JRLEDs','Research Contributor','همکار تحقیق و توسعه','I explored ways for growers to monitor crop conditions from a phone.','راه‌های پایش وضعیت کشت با گوشی همراه را بررسی کردم.'],
  ['Breeze','Co-founder','هم‌بنیان‌گذار','I helped start a creative business delivering print, advertising and social media projects.','در راه‌اندازی کسب‌وکاری برای اجرای پروژه‌های چاپ، تبلیغات و شبکه‌های اجتماعی مشارکت داشتم.']
 ]
+const {cards,pages:details}=renderSystems(t)
 const home = `<main id="main">
 <section class="stage"><div class="wrap hero">
 <div class="intro">
 <div class="kicker"><i></i>${t('Available worldwide','آمادهٔ همکاری بین‌المللی')}</div>
 <h1>${t('Mohammad','محمدباقر')} ${t('Bagher','')} <br>${t('Zolfaghari','ذوالفقاری')}<em>.</em></h1>
 <h2>${t('Product &amp; supply chain manager','مدیر محصول و زنجیرهٔ تأمین')}</h2>
-<p class="hero-description">${t('I build tools for the teams behind your hotel booking. At IranHotelOnline, I manage supply operations across some 3,200 listings.','در ایران‌هتل‌آنلاین برای تیم تأمین ابزارهایی می‌سازم تا از میان حدود ۳٬۲۰۰ اقامتگاه، کمبود ظرفیت را پیدا کند و بداند اول با کدام هتل تماس بگیرد.')}</p>
+<p class="hero-description">${t("I manage hotel supply at IranHotelOnline and build CRM tools that help sales and operations teams decide what to do next.","در ایران‌هتل‌آنلاین عملیات تأمین هتل را مدیریت می‌کنم و برای تیم‌های فروش و عملیات، ابزارهای پیگیری مشتری و مدیریت کار می‌سازم.")}</p>
 <div class="actions"><a class="btn" href="#work">${t('Selected work','پروژه‌های منتخب')} ↓</a><a class="under" href="resume.html">${t('View résumé','مشاهدهٔ رزومه')} ↗</a></div>
 </div>
-<figure><div class="portrait-frame"><img src="assets/studio.webp" alt="${name}" width="1182" height="1330" fetchpriority="high"></div>
-</figure>
+<div class="orbit"><canvas id="earth" aria-hidden="true"></canvas></div>
 </div>
 <div class="wrap rail">
-<a href="#network"><span aria-hidden="true">◎</span> ${t('Explore connections','شبکهٔ ارتباطات')} ↓</a>
+<a href="#work"><span aria-hidden="true">◎</span> ${t('SCM &amp; CRM','پروژه‌های تأمین و CRM')} ↓</a>
 <span dir="ltr">MASHHAD, IR &nbsp; / &nbsp; <time id="clock"></time></span>
-</div></section>
-<section class="wrap network" id="network">
-<div class="orbit"><canvas id="earth" aria-hidden="true"></canvas></div>
-<div class="zone">
-<div class="kicker">00 / ${t('Time zones','مناطق زمانی')}</div>
-<h2>${t('Across borders','فراتر از مرزها')}<em>.</em></h2>
-<p>${t('Based in Mashhad, Iran. Pick a city to compare local times for a call.','ساکن مشهد هستم. برای هماهنگی تماس، یک شهر را انتخاب کنید و ساعت محلی را مقایسه کنید.')}</p>
-<div id="cities">
-${[['London','لندن'],['Dubai','دبی'],['Singapore','سنگاپور'],['Toronto','تورنتو']].map(([a,b],i)=>`<button aria-pressed="${i===0}">${t(a,b)}</button>`).join('')}
-</div>
-<div class="times" aria-live="polite"><div>${t('Mashhad','مشهد')}<strong id="local"></strong></div><div><span id="place"></span><strong id="remote"></strong></div></div>
-<a class="under" href="mailto:${mail}">${t('Arrange a call','هماهنگی تماس')} ↗</a>
 </div></section>
 <section class="wrap block" id="work"><div class="kicker">01 / ${t('Portfolio','نمونه‌کارها')}</div>
 <h2>${t('Selected work','پروژه‌های منتخب')}<em>.</em></h2>
+${cards}
 <div class="sim">
 <div class="kicker">${t('Interactive example · fictional data','مثال تعاملی با داده‌های فرضی')}</div>
 <h3>${t('Who should the team call first?','تیم اول با کدام هتل تماس بگیرد؟')}</h3>
@@ -104,10 +94,22 @@ ${[['Cedar','سرو',0,84],['Maple','افرا',8,25],['Pine','کاج',2,62]].map
 <p>${t('I studied mechanical engineering at Ferdowsi University of Mashhad (2010–2014). My first experience with automation was using image processing on production lines. Today I apply that systems thinking to travel technology.','بین سال‌های ۲۰۱۰ تا ۲۰۱۴ در دانشگاه فردوسی مشهد مهندسی مکانیک خواندم. از پردازش تصویر در خطوط تولید به اتوماسیون علاقه‌مند شدم و امروز همین نگاه سیستمی را در فناوری سفر به کار می‌گیرم.')}</p></div>
 <div>${jobs.map(([co,a,b,c,d],i)=>`<article><b dir="ltr">${co}</b><h3>${t(a,b)}</h3><p>${t(c,d)}</p>${i===0?career:i===1?"<small>"+t("Dec 2020 – Dec 2023","دی ۱۳۹۹ تا دی ۱۴۰۲")+"</small>":""}</article>`).join('\n')}</div></section>
 ${training}
-<section class="wrap block split"><div class="kicker">04 / ${t('Field notes','یادداشت‌ها')}</div><a href="articles.html"><h3>${t('Before you call a hotel about missing rooms','قبل از تماس با هتل برای پیگیری ظرفیت')} ↗</h3></a></section></main>`
-const person = {'@context':'https://schema.org','@type':'Person',name,url,image:url+'assets/studio.webp',sameAs:social,email:mail,telephone:channels[5][2].slice(4),alumniOf:{'@type':'CollegeOrUniversity',name:'Ferdowsi University of Mashhad'},jobTitle:'Supply Chain Manager',worksFor:{'@type':'Organization',name:'IranHotelOnline'}}
+<section class="wrap block split"><div class="kicker">04 / ${t('Field notes','یادداشت‌ها')}</div><a href="articles.html"><h3>${t('Before you call a hotel about missing rooms','قبل از تماس با هتل برای پیگیری ظرفیت')} ↗</h3></a></section><section class="wrap network" id="network">
+<div class="zone">
+<div class="kicker">00 / ${t('Time zones','مناطق زمانی')}</div>
+<h2>${t('Across borders','فراتر از مرزها')}<em>.</em></h2>
+<p>${t('Based in Mashhad, Iran. Pick a city to compare local times for a call.','ساکن مشهد هستم. برای هماهنگی تماس، یک شهر را انتخاب کنید و ساعت محلی را مقایسه کنید.')}</p>
+<div id="cities">
+${[['London','لندن'],['Dubai','دبی'],['Singapore','سنگاپور'],['Toronto','تورنتو']].map(([a,b],i)=>`<button aria-pressed="${i===0}">${t(a,b)}</button>`).join('')}
+</div>
+<div class="times" aria-live="polite"><div>${t('Mashhad','مشهد')}<strong id="local"></strong></div><div><span id="place"></span><strong id="remote"></strong></div></div>
+<a class="under" href="mailto:${mail}">${t('Arrange a call','هماهنگی تماس')} ↗</a>
+</div></section>
+</main>`
+const person = {'@context':'https://schema.org','@type':'Person',name,url,sameAs:social,email:mail,telephone:channels[5][2].slice(4),alumniOf:{'@type':'CollegeOrUniversity',name:'Ferdowsi University of Mashhad'},jobTitle:'Supply Chain Manager',worksFor:{'@type':'Organization',name:'IranHotelOnline'}}
 const pages = [['index',name+' — Product & Operations','محمدباقر ذوالفقاری | محصول و عملیات','Product management and hotel supply operations at IranHotelOnline. Explore my projects in travel technology, CRM and automation.'],
  ['projects','Project index','پروژه‌ها','Travel, hotel operations, CRM, e-commerce and research projects by Mohammad Bagher Zolfaghari.'],
+ ...systems.map(([id,,en,fa,d])=>[id,en,fa,d]),
  ...projects.map(([slug,,a,b,c])=>[slug,a,b,c]),
  ['articles','Before you call a hotel','قبل از تماس با هتل','A practical guide to checking hotel availability.'],
  ['resume','Résumé','رزومه',name+' — professional experience and education.'],
@@ -115,7 +117,7 @@ const pages = [['index',name+' — Product & Operations','محمدباقر ذو�
 for(const [id,en,fa,desc] of pages){
  const root=id==='index', cv=id==='resume', canonical=url+(root?'':id+'.html')
  const title=root?en:en+' | MBZ'
- let body=root?home:id==='projects'?archive:read('content/'+id+'.html')
+ let body=root?home:id==='projects'?archive.replace('<section',cards+'<section'):details[id]||read('content/'+id+'.html')
  if(!root&&!cv&&id!=='projects')body=body.replace('<main','<main id="main"')
  if(projects.some(p=>p[0]===id))body=body.replace('</h1>',`</h1><img class="cover" width="600" height="340" src="assets/${id}.svg" alt="">`)
  writeFileSync(id+'.html',`<!doctype html>
@@ -132,16 +134,18 @@ ${id==='videos'?'<meta name="robots" content="noindex,follow">':''}
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="${root?'profile':'website'}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="${url}assets/social.jpg">
+<meta property="og:image" content="${url}assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 ${root?'<script type="application/ld+json">'+JSON.stringify(person)+'</script>':''}
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="${asset(cv?'resume-2026.css':'portfolio-2026.css')}">
 <script defer src="${asset('portfolio-2026.js')}"></script>
 ${root?`<script defer src="${asset('assets/land.js')}"></script><script defer src="${asset('assets/motion.js')}"></script>`:''}
+${details[id]?'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'CreativeWork',name:en.replace('&amp;','&'),description:desc,url:canonical,author:person})+'</script>':''}
 </head>
 <body data-title="${fa}" data-page="${id}">
 ${cv?body:header+'\n'+body+'\n'+footer}
