@@ -1,7 +1,19 @@
 {
   "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
     "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.6",
     "cheerio": "1.2.0",
+    "docx": "9.19.0",
+    "esbuild": "0.28.2",
+    "marked": "18.4.2",
+    "otplib": "13.6.0",
+    "playwright-core": "1.66.1",
+    "qrcode": "1.5.4",
+    "sanitize-html": "2.19.0",
     "sharp": "0.35.6"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }

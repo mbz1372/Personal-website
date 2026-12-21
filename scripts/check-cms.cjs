@@ -6,7 +6,7 @@ const assert=require('assert')
  try{
  const ctx=await browser.newContext({viewport:{width:375,height:810},baseURL:'https://mbzolfaghari.ir'})
  const p=await ctx.newPage()
- p.setDefaultTimeout(24000); await p.route('https://mbzolfaghari.ir/**', async route=>{try{await route.fulfill({response:await route.fetch({maxRedirects:0})})}catch{await route.abort()}}); await p.goto('/'); console.log('home',await p.title())
+ p.setDefaultTimeout(45000); await p.goto('/'); console.log('home',await p.title())
  p.on('pageerror',e=>console.log('page error',e.name))
  p.on('response',r=>{if(r.url().includes('/api/manage'))console.log('manage',r.status())})
  const r=await p.goto('/admin')
@@ -18,9 +18,10 @@ const assert=require('assert')
  await p.waitForSelector('#exit')
  for(const width of [375,1440]){
  await p.setViewportSize({width,height:850})
- for(let i=0;i<5;i++){
+ for(let i=0;i<10;i++){
  await p.locator('nav button').nth(i).click()
- assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+ await p.waitForTimeout(450)
+ if(!(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)))throw Error('overflow '+i+' '+width)
  }
  console.log('tabs OK',width)
  }

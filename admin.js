@@ -24,7 +24,7 @@ async function api(action,args={}){
  const r=await fetch('/api/manage',{method:'POST',headers:{'Content-Type':'application/json','X-MBZ':'1'},body:JSON.stringify({action,...args})})
  if(!r.ok){
  if(r.status===401)login()
- throw Error(({401:'کلید معتبر نیست یا زمان ورود تمام شده است.',409:'نسخه جدیدتری ذخیره شده است. صفحه را تازه کن.',400:'عنوان و نشانی یکتای انگلیسی و لینک‌ها را بررسی کن.',422:'عکس خوانده نشد. JPG، PNG یا WebP انتخاب کن.',413:'حجم فایل زیاد است.'})[r.status]||'ارتباط با سرور برقرار نشد. '+r.status)
+ throw Error(({429:'تعداد تلاش‌ها زیاد است. ده دقیقه صبر کن.',401:'کد دومرحله‌ای یا کلید معتبر نیست یا زمان ورود تمام شده است.',409:'نسخه جدیدتری ذخیره شده است. صفحه را تازه کن.',400:'عنوان و نشانی یکتای انگلیسی و لینک‌ها را بررسی کن.',422:'عکس خوانده نشد. JPG، PNG یا WebP انتخاب کن.',413:'حجم فایل زیاد است.'})[r.status]||'ارتباط با سرور برقرار نشد. '+r.status)
  }
  return r.json()
 }
@@ -41,7 +41,7 @@ async function start(){
 }
 form.onsubmit=async e=>{
  e.preventDefault()
- await api('login',{key:form.querySelector('input').value})
+ await api('login',{key:form.querySelector('input').value,code:$('#otp').value})
  form.reset()
  await start()
 }
@@ -105,15 +105,24 @@ function draw(){
  view.replaceChildren()
  $('nav').replaceChildren()
  url='/'
- ;['صفحه‌ها','پروژه‌ها','مقاله‌ها','آمار','نسخه‌ها'].forEach((t,i)=>{
+ ;['صفحه‌ها','پروژه‌ها','مقاله‌ها','آمار','نسخه‌ها','امنیت','پیام‌ها','رسانه','رزومه','اتصال‌ها'].forEach((t,i)=>{
  button($('nav'),t,()=>{tab=i;draw()}).className=i===tab?'active':''
  })
- if(tab===0){
+ if(tab===0||tab===8){
+ if(tab===8)page="resume"
  const box=el(view,'section')
  el(box,'h2','ویرایش صفحه')
  const select=el(box,'select')
  for(const k of ['index',...Object.keys(catalog).filter(k=>k!=='index')])el(select,'option',names[k]||k).value=k
  select.value=page
+ if(tab===8){
+ select.hidden=true
+ el(box,'p','بعد از انتشار، فایل‌های زیر از محتوای جدید تولید می‌شوند.')
+ for(const item of ['fa.pdf','fa.docx','en.pdf','en.docx']){
+ const a=el(box,'a',' ↓ '+item+'　')
+ a.href='/api/resume?file=MBZ-'+item
+ }
+ }
  select.onchange=()=>{page=select.value;draw()}
  url='/'+page+'.html'
  const changes=data.edits[page]??={}
@@ -144,6 +153,13 @@ function draw(){
  for(const [key,label] of Object.entries({fa:'عنوان',title:'Title',faBody:'متن فارسی',body:'English'})){
  field(g,label,p[key],v=>{p[key]=v;summary.textContent=p.fa||p.title;target()},true,key.startsWith('fa')?'rtl':'ltr')
  }
+ const date=field(g,'انتشار خودکار به وقت دستگاه (خالی برای انتشار فوری)', '',v=>p.publishAt=v?new Date(v).toISOString():'')
+ date.type='datetime-local'
+ if(p.publishAt){const d=new Date(p.publishAt);date.value=new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+ el(g,'small','متن با Markdown پشتیبانی می‌شود. برای درج جدول یا تیتر، ابتدا کادر متن دلخواه را انتخاب کن.')
+ let selected=g.querySelectorAll('textarea')[2]
+ for(const t of Array.from(g.querySelectorAll('textarea')).slice(2))t.onfocus=()=>selected=t
+ for(const [label,code] of [['تیتر','\\n## عنوان\\n'],['برجسته','**متن**'],['جدول','\\n| ستون اول | ستون دوم |\\n|---|---|\\n| الف | ب |\\n']])button(g,label,()=>{selected.setRangeText(code.replaceAll('\\\\n','\\n'));selected.oninput();selected.focus()})
  photo(g,p.photo,id=>p.photo=id)
  button(g,'حذف',()=>{if(confirm('این مورد از فهرست حذف شود؟')){data.entries.splice(data.entries.indexOf(p),1);changed();draw()}}).className='danger'
  }
@@ -153,22 +169,98 @@ function draw(){
  el(box,'small','درخواست‌های نمایش صفحه در مرورگر به وقت UTC. هر بار بارگذاری مجدد هم حساب می‌شود.')
  api('stats').then(s=>{
  el(box,'h1',s.count.toLocaleString('fa')+(s.capped?' +':'')+' بازدید')
- for(const [i,map] of [s.pages,s.days].entries()){
- el(box,'h3',i?'روزها':'صفحه‌ها')
- for(const [k,v] of Object.entries(map).sort((a,b)=>i?b[0].localeCompare(a[0]):b[1]-a[1])){
+ for(const [i,map] of [s.pages,s.days,s.week,s.events,s.countries,s.sources].entries()){
+ el(box,'h3',['صفحه‌ها','روزها','گزارش هفت روز اخیر','کلیک‌ها و درخواست‌ها','کشورها','دامنهٔ ارجاع'][i])
+ for(const [k,v] of Object.entries(map).sort((a,b)=>i===1?b[0].localeCompare(a[0]):b[1]-a[1])){
  const row=el(box,'div',names[k]||k);row.className='row'
  const bar=el(row,'progress');bar.max=Math.max(...Object.values(map));bar.value=v
  el(row,'b',v.toLocaleString('fa'))
  }
  }
  })
- }else{
+ }else if(tab===4){
  const box=el(view,'section')
+ historyList(box)
  el(box,'h2','مدیریت نسخه‌ها')
  for(const [action,title] of [['discard','حذف پیش‌نویس و بازگشت به سایت فعلی'],['restore','بازگرداندن انتشار قبلی به پیش‌نویس']]){
  if(action==='restore'&&!backup)continue
  button(box,title,()=>{if(confirm('پیش‌نویس فعلی جایگزین شود؟'))return save(action)})
  }
+ }else toolsPane(tab,el(view,'section'))
+}
+async function historyList(box){
+ const {items}=await api('backups')
+ el(box,'h3','نسخه‌های قبل از انتشار · ۹۰ روز')
+ for(const item of items)button(box,new Date(item.date).toLocaleString('fa'),async()=>{
+ if(confirm('بازیابی برای ویرایش؟ تغییرات ذخیره‌نشده جایگزین می‌شود.')){
+ data=(await api('recover',{id:item.id})).data;changed();tab=0;draw()
+ }
+ })
+}
+async function toolsPane(tab,box){
+ if(tab===9){
+ const opt=data.settings??={}
+ el(box,'h2','سرویس‌های سایت')
+ for(const [k,label] of [['ga','شناسه Google Analytics · G-…'],['gsc','کد تأیید Search Console (فقط مقدار content)'],['calendar','لینک HTTPS رزرو جلسه'],['quote','توصیه‌نامه با رضایت صاحب متن'],['author','نام و سمت نویسنده']])field(box,label,opt[k]||'',v=>opt[k]=v.trim(),k==='quote')
+ el(box,'h3','زمان‌های قابل رزرو')
+ el(box,'small','زمان محلی دستگاه · هر نوبت ۳۰ دقیقه است. پیش از انتشار تقویمت را بررسی کن.')
+ const when=field(box,'شروع جلسه','',()=>{})
+ when.type='datetime-local'
+ const slots=(opt.slots||'').split('\n').filter(Boolean)
+ function update(){
+ opt.slots=slots.sort().join('\n');changed();draw()
+ }
+ button(box,'افزودن زمان',()=>{
+ const start=Date.parse(when.value)
+ if(!(start>Date.now()&&start<Date.now()+85*86400000)||slots.some(v=>Math.abs(Date.parse(v)-start)<1800000))return say('زمان آینده و بدون تداخل انتخاب کن.')
+ slots.push(new Date(start).toISOString());update()
+ })
+ slots.forEach((s,i)=>button(box,new Date(s).toLocaleString('fa')+' ×',()=>{slots.splice(i,1);update()}))
+ return
+ }
+ if(tab===5){
+ const {devices,enabled}=await api('devices')
+ el(box,'h2','ورود دومرحله‌ای · '+(enabled?'فعال':'غیرفعال'))
+ if(!enabled)button(box,'اتصال به برنامهٔ رمزساز',async e=>{
+ e.target.disabled=true
+ const {qr,secret}=await api('setup')
+ const group=el(box,'section')
+ el(group,'p','کد را با برنامهٔ رمزساز اسکن کن. کلید زیر را برای بازیابی در محل امن نگه دار.')
+ el(group,'img').src=qr
+ el(group,'code',secret)
+ const code=field(group,'کد شش‌رقمی','',()=>{})
+ code.inputMode='numeric'
+ button(group,'تأیید و خروج دستگاه‌های دیگر',async()=>{await api('enable',{code:code.value});draw()})
+ })
+ el(box,'h3','نشست‌های فعال')
+ for(const d of devices){
+ const group=el(box,'section')
+ el(group,'p',d.name)
+ el(group,'small','تا '+new Date(d.expires).toLocaleString('fa'))
+ if(d.current)el(group,'b',' · همین دستگاه')
+ else button(group,'قطع دسترسی',async()=>{await api('revoke',{device:d.id});draw()})
+ }
+ return
+ }
+ const mail=tab===6
+ el(box,'h2',mail?'درخواست‌های همکاری و جلسه':'تصاویر آپلودشده')
+ if(!mail)photo(box,'',()=>draw())
+ const {items}=await api(mail?'messages':'media')
+ if(!items.length)el(box,'p','هنوز موردی ثبت نشده است.')
+ for(const item of items){
+ const group=el(box,'section')
+ el(group,'small',new Date(item.date).toLocaleString('fa'))
+ if(mail){
+ if(item.slot)el(group,'b',new Date(item.slot).toLocaleString('fa'));el(group,'p',item.email);el(group,'p',item.message)
+ button(group,'حذف پیام',async()=>{if(confirm('پیام حذف شود؟')){await api('remove',{id:item.id});draw()}})
+ }else{
+ const id=item.id.split('/')[1].split('.')[0]
+ const img=el(group,'img');img.loading='lazy';img.src='/api/photo?id='+id
+ const select=el(group,'select')
+ for(const [i,p] of data.entries.entries())el(select,'option',p.fa||p.title).value=i
+ if(data.entries.length)button(group,'استفاده در این مطلب',()=>{data.entries[select.value].photo=id;changed()})
+ }
  }
 }
 start().catch(e=>{if(form.hidden)say(e.message)})
+

@@ -18,14 +18,16 @@ module.exports=async(req,res)=>{
  res.setHeader('X-MBZ-Fallback','1')
  }
  if(key==='sitemap'){
+ data.entries=data.entries.filter(p=>!p.publishAt||Date.parse(p.publishAt)<=Date.now())
  const urls=[...Object.keys(catalog),...data.entries.map(p=>'entry-'+p.slug)]
  res.setHeader('Content-Type','application/xml')
  return res.end('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(k=>'<url><loc>https://mbzolfaghari.ir/'+(k==='index'?'':k+'.html')+'</loc></url>').join('')+'</urlset>')
  }
+ if(!preview)data={...data,entries:data.entries.filter(p=>!p.publishAt||Date.parse(p.publishAt)<=Date.now())}
  const html=render(key,data)
  if(!html)return res.status(404).end()
  if(!preview&&req.method==='GET'&&req.headers['sec-fetch-dest']==='document'&&!/bot|spider|crawl/i.test(req.headers['user-agent']||'')){
- await db.write('views/'+new Date().toISOString().slice(0,10)+'/'+key+'/'+db.id(),'1',{ttlDays:30}).catch(()=>console.error('view failed'))
+ require('../lib/metrics')(req,key)
  }
  res.setHeader('Content-Type','text/html; charset=utf-8')
  res.end(html)

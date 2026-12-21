@@ -1,3 +1,4 @@
+const access=require('../lib/access')
 const db=require('../lib/store')
 const {catalog,valid}=require('../lib/editor')
 const {timingSafeEqual}=require('node:crypto')
@@ -8,15 +9,20 @@ module.exports=async(req,res)=>{
  try{
  const {action,key,data,version,file}=req.body||{}
  if(action==='login'){
+ if(!await access.limit(req,'login',12))return fail(429)
  const expected=Buffer.from((process.env.MBZ_ADMIN_HASH||'').trim(),'hex')
  if(typeof key!=='string'||expected.length!==32||!timingSafeEqual(expected,Buffer.from(db.hash(key.trim()),'hex')))return fail(401)
+ const config=await access.json('mfa.json')
+ if(config&&!await access.confirm(config.secret,req.body.code))return fail(401)
  const token=db.id()
- await db.write('sessions/'+db.hash(token),String(Date.now()+28800000),{ttlDays:1})
+ await db.write('sessions/'+db.hash(token),JSON.stringify({expires:Date.now()+28800000,name:(req.headers['user-agent']||'').slice(0,160),generation:db.hash(process.env.MBZ_ADMIN_HASH)}),{ttlDays:1})
  res.setHeader('Set-Cookie','__Host-mbz='+token+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800')
  return res.json({ok:true})
  }
  const path=await db.session(req)
  if(!path)return fail(401)
+ if(['devices','setup','enable','revoke'].includes(action))return await access.security(action,req.body,path,res)
+ if(['messages','remove','media','backups','recover'].includes(action))return await require('../lib/library')(action,req.body,res)
  if(action==='logout'){
  await db.del(path)
  res.setHeader('Set-Cookie','__Host-mbz=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0')
@@ -43,6 +49,7 @@ module.exports=async(req,res)=>{
  else if(action==='draft'&&valid(data))updated.draft=data
  else if(action==='publish'&&valid(data)){updated.live=data;updated.previous=s.live}
  else if(action!=='discard')return fail(400)
+ if(action==='publish')await db.write('history/'+Date.now()+'-'+db.id(),JSON.stringify(s.live),{ttlDays:90})
  const result=await db.write('portfolio.json',JSON.stringify(updated),version?{allowOverwrite:true,ifMatch:version}:{})
  return res.json({version:result.etag})
  }catch(e){console.error(e.name);return fail(/Precondition|AlreadyExists/.test(e.name)?409:503)}

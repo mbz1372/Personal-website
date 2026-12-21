@@ -30,13 +30,36 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'"
+          "value": "default-src 'self'; frame-ancestors 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'"
         },
         {
           "key": "Cache-Control",
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/resume.js": {
+      "includeFiles": "{assets/*.woff2,assets/fonts.css,resume-2026.css,node_modules/@sparticuz/chromium/bin/**}",
+      "maxDuration": 60
+    }
+  }
 }
