@@ -13,7 +13,7 @@
     const date = new Date();
     const format = timeZone => date.toLocaleTimeString('en-GB',{timeZone,hour:'2-digit',minute:'2-digit'});
     $('place').textContent = cityButtons[selected].textContent;
-    $('clock').textContent = $('local').textContent = format('Asia/Tehran');
+    $('local').textContent = format('Asia/Tehran');
     $('remote').textContent = format(cities[selected][0]);
   }
   clock();
@@ -26,7 +26,25 @@
       fn(i);
     }));
   }
-  select('queue', i => [...$('decision').children].forEach((el,j) => el.hidden = i!==j));
+
+  const series = [
+    [16,22,31,27,18,25,43,47,39,55,49,63,67,84],
+    [12,9,13,21,18,22,27,32,28,20,23,31,22,25],
+    [47,49,33,28,40,51,36,30,38,59,65,48,54,62]
+  ];
+  function showHotel(i){
+    [...$('decision').children].forEach((el,j) => el.hidden=i!==j);
+    const values=series[i];
+    const path=values.map((v,j)=>[8+j*36,132-v*1.42].join(',')).join(' ');
+    $('plot').innerHTML=`<svg viewBox="0 0 486 145" aria-hidden="true">
+    <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ab87ff" stop-opacity=".36"/><stop offset="1" stop-color="#ab87ff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M8 20H476M8 57H476M8 94H476M8 131H476" stroke="currentColor" opacity=".12"/>
+    <polygon points="8,132 ${path} 476,132" fill="url(#wash)"/>
+    <polyline points="${path}" stroke="var(--pop)" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <circle cx="476" cy="${132-values.at(-1)*1.42}" r="6" fill="var(--lime)"/></svg>`;
+  }
+  select('queue',showHotel);
+  showHotel(0);
   const rad = Math.PI/180;
   const point = (lon,lat) => [Math.cos(lat*rad)*Math.sin(lon*rad),Math.sin(lat*rad),Math.cos(lat*rad)*Math.cos(lon*rad)];
   const dots = [];

@@ -94,7 +94,7 @@ for(const size of viewports) {
     await ctx.close();
   }
 }
-for(const which of ['scm.html','b2b-crm.html','smartone.html','projects.html','hotel-priorities.html','capacity-monitor.html','linkgenius.html','crop-monitoring.html','resume.html','articles.html','videos.html','robots.txt','sitemap.xml']) {
+for(const which of ['about.html','scm.html','b2b-crm.html','smartone.html','projects.html','hotel-priorities.html','capacity-monitor.html','linkgenius.html','crop-monitoring.html','resume.html','articles.html','videos.html','robots.txt','sitemap.xml']) {
   const ctx=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const page=await ctx.newPage();
   const response=await safe(()=>page.goto(base+'/'+which,{waitUntil:'domcontentloaded',timeout:20000}));
@@ -132,7 +132,7 @@ try{
   const response=await page.goto(publicBase,{waitUntil:'domcontentloaded',timeout:22000});
   const title=await page.title();
   const text=await page.locator('body').innerText();
-  const hasNew=text.includes('Product & supply chain manager')||text.includes('From ideas to working systems')||text.includes('Built around product')||text.includes('The journey behind the work');
+  const hasNew=text.includes("Which hotel would you call first?");
   const hasOld=text.includes('Certifications & Achievements')||text.includes('TechSolutions Co.');
   const res=await safe(()=>page.goto(publicBase+'/resume.html',{waitUntil:'domcontentloaded',timeout:18000}));
   report.production={status:response.status(),title,hasNew,hasOld,resumeStatus:res?.status()};
