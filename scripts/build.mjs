@@ -59,8 +59,8 @@ const home = `<main id="main">
 <div class="intro">
 <div class="kicker">${t('TravelTech · Product &amp; Supply Operations','فناوری سفر · مدیریت محصول و عملیات تأمین')}</div>
 <h1>${t('Mohammad Bagher','محمدباقر')} <em>${t('Zolfaghari','ذوالفقاری')}</em></h1>
-<p class="hero-description">${t('I manage hotel supply at IranHotelOnline across about 3,200 listings. I build tools that help teams spot unavailable rooms, prioritize calls to hotels and follow up with business customers.','در ایران‌هتل‌آنلاین، مدیریت تأمین حدود ۳٬۲۰۰ اقامتگاه را بر عهده دارم. ابزارهایی می‌سازم که به تیم‌ها کمک می‌کنند کمبود ظرفیت را تشخیص دهند، تماس با هتل‌ها را اولویت‌بندی کنند و درخواست مشتریان سازمانی را پیگیری کنند.')}</p>
-<div class="actions"><a class="btn" href="#work">${t('Explore my work','پروژه‌های من')} ↓</a><a class="under" href="resume.html">${t('View résumé','مشاهدهٔ رزومه')} ↗</a></div></div>
+<p class="hero-description">${t('I manage hotel supply across about 3,200 listings at IranHotelOnline. I built a tool to flag room shortages and designed a CRM that lets marketing and sales share customer follow-ups.','در ایران‌هتل‌آنلاین مسئول تأمین حدود ۳٬۲۰۰ اقامتگاه هستم. برای شناسایی کمبود ظرفیت اتاق ابزار ساختم و برای پیگیری مشترک مشتریان، سامانهٔ مدیریت ارتباط با مشتری را برای تیم‌های بازاریابی و فروش طراحی کردم.')}</p>
+<div class="actions"><a class="btn" href="#work">${t('Explore my work','پروژه‌های من')} ↓</a><a class="under" href="resume.html">${t('Résumé · PDF / Word','رزومه · PDF / Word')} ↗</a></div></div>
 <div class="desk">
 <div class="kicker">${t('Supply desk　/　Sample data','میز تأمین　/　داده‌های فرضی')}</div>
 <h2>${t('Which hotel would you call first?','اول با کدام هتل تماس می‌گیرید؟')}</h2>
@@ -110,7 +110,7 @@ const pages = [['index',name+' | TravelTech Product &amp; Supply Operations','م
  ...systems.map(([id,,en,fa,d])=>[id,en,fa,d]),
  ...projects.map(([slug,,a,b,c])=>[slug,a,b,c]),
  ['articles','Before you call a hotel','قبل از تماس با هتل','A practical guide to checking hotel availability.'],
- ['resume','Résumé','رزومه',name+' — professional experience and education.'],
+ ['resume','Mohammad Bagher Zolfaghari — TravelTech · Product &amp; Supply Operations | Résumé','رزومه',name+' — professional experience and education.'],
  ['videos','Videos','ویدیوها','Video updates and project links.']]
 for(const [id,en,fa,desc] of pages){
  const root=id==='index', cv=id==='resume', canonical=url+(root?'':id+'.html')

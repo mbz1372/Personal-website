@@ -51,6 +51,7 @@
     if (langLabel) langLabel.textContent = current === 'fa' ? 'EN' : 'فا';
     if (langButton) langButton.setAttribute('aria-label', current === 'fa' ? 'Switch to English' : 'تغییر زبان به فارسی');
     const pdf = document.getElementById('download');
+    if (document.getElementById('word')) document.getElementById('word').href='assets/MBZ-'+current+'.docx';
     if (pdf) pdf.href = 'assets/MBZ-' + current + '.pdf';
     if (rooms) updateCapacity();
     setSavedLanguage(current);
