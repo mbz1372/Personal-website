@@ -14,5 +14,5 @@ for(const f of ['admin.html','admin.js','assets','lib','api','package.json','pac
 
 require('esbuild').buildSync({
  entryPoints:['lib/editor.js'],platform:'node',format:'cjs',bundle:true,target:'node22',
- outfile:path.join(target,'lib/editor.js'),external:['undici','sanitize-html'],minify:true
+ outfile:path.join(target,'lib/editor.js'),external:['undici'],minify:true
 })

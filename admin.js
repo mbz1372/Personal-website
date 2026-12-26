@@ -1,6 +1,6 @@
 'use strict'
 const $=s=>document.querySelector(s), view=$('#view'), form=$('form')
-let data,catalog,version,backup,tab=0,page='index',dirty=false,url='/',busy=false
+let data,catalog,version,backup,tab=6,page='index',dirty=false,url='/',busy=false
 const say=text=>$('#msg').textContent=text
 const names={index:'خانه',about:'درباره من',projects:'پروژه‌ها',articles:'مقاله‌ها',resume:'رزومه',videos:'ویدیوها'}
 function el(parent,tag,text=''){
@@ -15,6 +15,7 @@ function button(parent,text,fn){
  return b
 }
 function login(){
+ $('#pageHeading').textContent=''
  form.hidden=false
  $('footer').hidden=$('#exit').hidden=true
  $('nav').replaceChildren()
@@ -108,6 +109,8 @@ function draw(){
  ;['صفحه‌ها','پروژه‌ها','مقاله‌ها','آمار','نسخه‌ها','امنیت','پیام‌ها','رسانه','رزومه','اتصال‌ها'].forEach((t,i)=>{
  button($('nav'),t,()=>{tab=i;draw()}).className=i===tab?'active':''
  })
+ $('#pageHeading').textContent=$('nav').children[tab].textContent
+ $('footer').hidden=[3,5,6,7].includes(tab)
  refreshCount()
  if(tab===0||tab===8){
  if(tab===8)page="resume"
@@ -244,10 +247,16 @@ async function toolsPane(tab,box){
  return
  }
  const mail=tab===6
- el(box,'h2',mail?'درخواست‌های همکاری و جلسه':'تصاویر آپلودشده')
+ el(box,'h2',mail?'صندوق ورودی':'تصاویر آپلودشده')
+ if(mail){
+ box.className='inbox'
+ const search=el(box,'input');search.placeholder='جست‌وجو در نام، ایمیل یا متن پیام'
+ search.oninput=()=>box.querySelectorAll('section').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(search.value.trim().toLowerCase()))
+ button(box,'به‌روزرسانی',draw)
+ }
  if(!mail)photo(box,'',()=>draw())
  const {items}=await api(mail?'messages':'media')
- if(!items.length)el(box,'p','هنوز موردی ثبت نشده است.')
+ if(!items.length)el(box,'p',mail?'صندوق خالی است. پیام‌های فرم تماس و درخواست‌های جلسه اینجا نمایش داده می‌شوند.':'هنوز تصویری بارگذاری نشده است.')
  for(const item of items){
  const group=el(box,'section')
  el(group,'small',new Date(item.date).toLocaleString('fa'))
@@ -256,7 +265,7 @@ async function toolsPane(tab,box){
  if(item.name)el(group,'h3',item.name)
  if(!item.seen)button(group,'جدید · خواندم',async e=>{await api('seen',{id:item.id});e.target.remove();refreshCount()})
  el(group,'a',' پاسخ با ایمیل ↗').href='mailto:'+encodeURIComponent(item.email).replace('%40','@')
- if(item.slot)el(group,'b',new Date(item.slot).toLocaleString('fa'));el(group,'p',item.email);el(group,'p',item.message)
+ if(item.slot)el(group,'b',new Date(item.slot).toLocaleString('fa'));el(group,'p',item.email);el(group,'p',item.message).dir='auto'
  button(group,'حذف پیام',async()=>{if(confirm('پیام حذف شود؟')){await api('remove',{id:item.id});draw()}})
  }else{
  const id=item.id.split('/')[1].split('.')[0]
