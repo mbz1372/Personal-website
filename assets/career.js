@@ -70,7 +70,7 @@ if($('#meeting'))$('#meeting').onsubmit=async e=>{
  const r=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json','x-mbz':'1'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
  if(!r.ok)throw Error()
  if(slot?.value){slot.remove(slot.selectedIndex);out.textContent=t('Slot reserved.','زمان رزرو شد.');f.reset();count('meeting');return}
- f.reset();out.textContent=t('Request received.','درخواست شما ثبت شد.');count('meeting')
+ const direct=!!f.elements.kind;f.reset();out.textContent=direct?t('Message received.','پیام شما دریافت شد.'):t('Request received.','درخواست شما ثبت شد.');count(direct?'contact':'meeting')
  }catch{out.textContent=t('Please email mbz1372@gmail.com','لطفاً به mbz1372@gmail.com ایمیل بزنید.')}
  finally{f.querySelector('button').disabled=false}
 }

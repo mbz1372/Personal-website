@@ -108,6 +108,7 @@ function draw(){
  ;['صفحه‌ها','پروژه‌ها','مقاله‌ها','آمار','نسخه‌ها','امنیت','پیام‌ها','رسانه','رزومه','اتصال‌ها'].forEach((t,i)=>{
  button($('nav'),t,()=>{tab=i;draw()}).className=i===tab?'active':''
  })
+ refreshCount()
  if(tab===0||tab===8){
  if(tab===8)page="resume"
  const box=el(view,'section')
@@ -251,6 +252,10 @@ async function toolsPane(tab,box){
  const group=el(box,'section')
  el(group,'small',new Date(item.date).toLocaleString('fa'))
  if(mail){
+ el(group,'strong',item.kind==='contact'?' · فرم تماس':' · درخواست جلسه')
+ if(item.name)el(group,'h3',item.name)
+ if(!item.seen)button(group,'جدید · خواندم',async e=>{await api('seen',{id:item.id});e.target.remove();refreshCount()})
+ el(group,'a',' پاسخ با ایمیل ↗').href='mailto:'+encodeURIComponent(item.email).replace('%40','@')
  if(item.slot)el(group,'b',new Date(item.slot).toLocaleString('fa'));el(group,'p',item.email);el(group,'p',item.message)
  button(group,'حذف پیام',async()=>{if(confirm('پیام حذف شود؟')){await api('remove',{id:item.id});draw()}})
  }else{
@@ -264,3 +269,13 @@ async function toolsPane(tab,box){
 }
 start().catch(e=>{if(form.hidden)say(e.message)})
 
+
+async function refreshCount(){
+ const b=document.querySelectorAll('nav button')[6]
+ if(!b||document.hidden)return
+ try{
+ const {count}=await api('unread')
+ b.textContent=count?'پیام‌ها ('+count.toLocaleString('fa')+')':'پیام‌ها'
+ }catch{}
+}
+setInterval(refreshCount,60000)

@@ -22,7 +22,7 @@ module.exports=async(req,res)=>{
  const path=await db.session(req)
  if(!path)return fail(401)
  if(['devices','setup','enable','revoke'].includes(action))return await access.security(action,req.body,path,res)
- if(['messages','remove','media','backups','recover'].includes(action))return await require('../lib/library')(action,req.body,res)
+ if(['unread','seen','messages','remove','media','backups','recover'].includes(action))return await require('../lib/library')(action,req.body,res)
  if(action==='logout'){
  await db.del(path)
  res.setHeader('Set-Cookie','__Host-mbz=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0')
